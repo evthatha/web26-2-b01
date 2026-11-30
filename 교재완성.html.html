@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>종합예제 3 - 메뉴 드롭다운</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "맑은 고딕", sans-serif;
+        }
+        #main-navigation {
+            width: 100%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #ccc;
+            overflow: hidden;
+        }
+        .pull-left {
+            float: left;
+        }
+        .outer-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .outer-menu-item {
+            position: relative;
+            padding: 15px 20px;
+            cursor: pointer;
+        }
+        .menu-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            list-style: none;
+            padding: 0;
+            min-width: 120px;
+            z-index: 1000;
+        }
+        .outer-menu-item:hover .inner-menu {
+            display: block;
+        }
+        .inner-menu-item a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        .inner-menu-item a:hover {
+            background-color: #f0f0f0;
+        }
+        main {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav id="main-navigation">
+        <div class="pull-left">
+            <ul class="outer-menu">
+                <li class="outer-menu-item">
+                    <span class="menu-title">메뉴 1</span>
+                    <ul class="inner-menu">
+                        <li class="inner-menu-item"><a href="#">서브메뉴 1-1</a></li>
+                        <li class="inner-menu-item"><a href="#">서브메뉴 1-2</a></li>
+                    </ul>
+                </li>
+                <li class="outer-menu-item">
+                    <span class="menu-title">메뉴 2</span>
+                    <ul class="inner-menu">
+                        <li class="inner-menu-item"><a href="#">서브메뉴 2-1</a></li>
+                        <li class="inner-menu-item"><a href="#">서브메뉴 2-2</a></li>
+                    </ul>
+                </li>
+                <li class="outer-menu-item">
+                    <span class="menu-title">메뉴 3</span>
+                    <ul class="inner-menu">
+                        <li class="inner-menu-item"><a href="#">서브메뉴 3-1</a></li>
+                        <li class="inner-menu-item"><a href="#">서브메뉴 3-2</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <h2>교재 예제 완성본</h2>
+        <p>상단 메뉴에 마우스를 올리면 하위 메뉴가 나타납니다.</p>
+    </main>
+</body>
+</html>

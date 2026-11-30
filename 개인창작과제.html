@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공부할 때 듣는 음악 추천</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; font-family: "맑은 고딕", sans-serif; color: #333; }
+        main { padding: 20px; width: 100%; box-sizing: border-box; }
+        h1 { text-align: center; font-size: 30px; margin-top: 30px; }
+        h2 { border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-top: 30px; }
+        #main-aside { float: right; width: 200px; background-color: #f4f4f4; padding: 15px; border-left: 1px solid #ddd; }
+        #main-aside h3 { font-size: 18px; margin-top: 0; }
+        #main-aside ul { list-style: none; padding: 0; }
+        #main-aside li { padding: 8px 0; border-bottom: 1px solid #eee; cursor: pointer; }
+        #main-navigation { width: 100%; background-color: #ffffff; border-bottom: 1px solid #ccc; overflow: hidden; }
+        .pull-left { float: left; }
+        .pull-right { float: right; }
+        .outer-menu { list-style: none; margin: 0; padding: 0; display: flex; }
+        .outer-menu-item { position: relative; padding: 15px 20px; cursor: pointer; }
+        .menu-title { font-weight: bold; font-size: 16px; }
+        .inner-menu { display: none; position: absolute; top: 100%; left: 0; background-color: #fff; border: 1px solid #ccc; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); list-style: none; padding: 0; min-width: 120px; z-index: 1000; }
+        .outer-menu-item:hover .inner-menu { display: block; }
+        .inner-menu-item a { display: block; padding: 10px 15px; text-decoration: none; color: #333; font-size: 14px; }
+        .inner-menu-item a:hover { background-color: #f0f0f0; }
+        .search-bar { padding: 10px; }
+        .input-search { padding: 5px; border: 1px solid #ccc; border-radius: 3px; }
+        .input-search-submit { padding: 5px 10px; background-color: #eee; border: 1px solid #ccc; cursor: pointer; }
+        .music-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .btn-wish { padding: 3px 8px; cursor: pointer; background: #fff; border: 1px solid #ccc; }
+        #result-area { margin-top: 10px; padding: 10px; color: blue; font-size: 13px; }
+        #main-footer { clear: both; text-align: center; padding: 20px; background-color: #333; color: #fff; font-size: 14px; }
+        main::after { content: ""; display: table; clear: both; }
+    </style>
+</head>
+<body>
+    <h1>공부할 때 듣는 음악 추천</h1>
+
+    <nav id="main-navigation">
+        <div class="pull-left">
+            <ul class="outer-menu">
+                <li class="outer-menu-item">
+                    <span class="menu-title">장르 선택</span>
+                    <ul class="inner-menu">
+                        <li class="inner-menu-item"><a href="#" data-genre="all">전체보기</a></li>
+                        <li class="inner-menu-item"><a href="#" data-genre="lofi">Lo-fi (차분한)</a></li>
+                        <li class="inner-menu-item"><a href="#" data-genre="jazz">Jazz (우아한)</a></li>
+                        <li class="inner-menu-item"><a href="#" data-genre="classical">Classical (집중)</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="pull-right">
+            <div class="search-bar">
+                <form id="search-form">
+                    <input type="text" class="input-search" id="music-search" placeholder="곡 제목 입력">
+                    <input type="submit" class="input-search-submit" value="검색">
+                </form>
+                <div id="result-area"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <h2 id="content-title">추천 플레이리스트</h2>
+        <div id="music-list">
+            <div class="music-item" data-genre="lofi">
+                <span>Lofi Girl - Study Session</span>
+                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+            </div>
+            <div class="music-item" data-genre="jazz">
+                <span>Miles Davis - So What</span>
+                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+            </div>
+            <div class="music-item" data-genre="classical">
+                <span>Chopin - Nocturne Op.9 No.2</span>
+                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+            </div>
+            <div class="music-item" data-genre="lofi">
+                <span>Chillhop Essentials - Spring</span>
+                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+            </div>
+            <div class="music-item" data-genre="jazz">
+                <span>Bill Evans - Waltz for Debby</span>
+                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+            </div>
+            <div class="music-item" data-genre="classical">
+                <span>Beethoven - Moonlight Sonata</span>
+                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+            </div>
+        </div>
+
+        <div id="post-section" style="margin-top: 50px; border-top: 1px solid #ccc; padding-top: 20px;">
+            <h3>새 음악 등록하기</h3>
+            <input type="text" id="new-music-name" placeholder="곡 제목">
+            <input type="text" id="new-music-genre" placeholder="장르(lofi, jazz, classical)">
+            <button id="btn-add">등록하기</button>
+        </div>
+    </main>
+
+    <aside id="main-aside">
+        <div class="aside-list">
+            <h3>분위기별 보기</h3>
+            <ul>
+                <li class="filter-btn" data-target="lofi">차분한 Lo-fi</li>
+                <li class="filter-btn" data-target="jazz">우아한 Jazz</li>
+                <li class="filter-btn" data-target="classical">집중되는 Classical</li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer id="main-footer">
+        공부 음악 추천 페이지 &copy; 2026
+    </footer>
+
+    <script>
+        $(document).ready(function() {
+            $('#music-search').on('input', function() {
+                let val = $(this).val();
+                if(val === "") {
+                    $('#result-area').text("");
+                } else {
+                    $('#result-area').text(val + ' 검색 중...');
+                }
+            });
+
+            $('#search-form').on('submit', function(e) {
+                e.preventDefault();
+                let query = $('#music-search').val();
+                
+                if(query === "") {
+                    alert("곡명을 입력하세요!");
+                    return;
+                }
+
+                let found = false;
+                $('.music-item').css('background', '#fff');
+
+                $('.music-item span:contains("' + query + '")').each(function() {
+                    found = true;
+                    $(this).parent().css('background', '#ffffdd');
+                });
+
+                if(!found) {
+                    alert("검색 결과가 없습니다.");
+                    $('#result-area').text("결과 없음");
+                } else {
+                    $('#result-area').text("검색 완료!");
+                }
+            });
+
+            $('.filter-btn').on('click', function() {
+                let target = $(this).data('target');
+                $('.music-item').hide();
+                $('.music-item[data-genre="' + target + '"]').show();
+            });
+
+            $('.btn-wish').on('click', function() {
+                let countSpan = $(this).find('.wish-count');
+                let currentCount = parseInt(countSpan.text());
+                countSpan.text(currentCount + 1);
+            });
+
+            $('#btn-add').on('click', function() {
+                let name = $('#new-music-name').val();
+                let genre = $('#new-music-genre').val();
+
+                if(name === "" || genre === "") {
+                    alert("곡명과 장르를 모두 입력해주세요!");
+                    return;
+                }
+
+                let newItem = `<div class="music-item" data-genre="${genre}">
+                                <span>${name}</span>
+                                <button class="btn-wish">찜하기 (<span class="wish-count">0</span>)</button>
+                               </div>`;
+                $('#music-list').append(newItem);
+                
+                $('#new-music-name').val("");
+                $('#new-music-genre').val("");
+            });
+
+            $('.inner-menu-item a').on('click', function(e) {
+                e.preventDefault();
+                let genre = $(this).data('genre');
+                if(genre === "all") {
+                    $('.music-item').show();
+                } else {
+                    $('.music-item').hide();
+                    $('.music-item[data-genre="' + genre + '"]').show();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
