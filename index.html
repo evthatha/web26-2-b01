@@ -3,342 +3,496 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>나의 홈페이지 입니다</title>
+    <title>나의 홈페이지입니다</title>
     <style>
         body {
             margin: 0;
-            padding: 0;
-            font-family: "맑은 고딕", sans-serif;
-            color: #333;
+            font-family: "맑은 고딕", Arial, sans-serif;
+            color: #303b35;
+            background-color: #f1f4ef;
         }
-        main {
-            padding: 20px;
-            width: 100%;
-            box-sizing: border-box;
-        }
+
         h1 {
-            text-align: center;
-            font-size: 30px;
-            font-weight: bold;
-            color: #000;
-        }
-        h2 {
-            border-bottom: 2px solid #ccc;
-            padding-bottom: 5px;
-            margin-top: 30px;
-        }
-        #main-aside {
-            float: right;
-            width: 200px;
-            background-color: #f4f4f4;
-            padding: 15px;
-            border-left: 1px solid #ddd;
-        }
-        aside-list ul {
-            list-style: none;
-            padding: 0;
-        }
-        aside-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid #eee;
-        }
-        #main-navigation {
-            width: 100%;
-            background-color: #ffffff;
-            border-bottom: 1px solid #ccc;
-            overflow: hidden;
-        }
-        .pull-left { float: left; }
-        .pull-right { float: right; }
-        .outer-menu {
-            list-style: none;
             margin: 0;
-            padding: 0;
-            display: flex;
+            padding: 30px 15px 12px;
+            text-align: center;
+            color: #fffdf5;
+            background-color: #274c3d;
+            letter-spacing: 1px;
         }
+
+        body > h1::after {
+            content: "수업 자료와 개인 과제를 한곳에서";
+            display: block;
+            margin-top: 8px;
+            color: #d9e6d9;
+            font-size: 14px;
+            font-weight: normal;
+            letter-spacing: 0;
+        }
+
+        #main-navigation {
+            background-color: #274c3d;
+            border-top: 1px solid #456857;
+        }
+
+        .outer-menu {
+            display: flex;
+            gap: 5px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+            list-style: none;
+        }
+
         .outer-menu-item {
             position: relative;
-            padding: 15px 20px;
+            padding: 14px 18px;
+            color: #fff;
             cursor: pointer;
         }
-        .menu-title {
-            font-weight: bold;
-            font-size: 16px;
+
+        .outer-menu-item:hover,
+        .outer-menu-item:focus-within {
+            background-color: #3d6652;
         }
+
         .inner-menu {
             display: none;
             position: absolute;
             top: 100%;
             left: 0;
-            background-color: #fff;
-            border: 1px solid #ccc;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            min-width: 130px;
+            margin: 0;
+            padding: 5px 0;
             list-style: none;
-            padding: 0;
-            min-width: 120px;
-            z-index: 1000;
+            background-color: #fffdf8;
+            border: 1px solid #d9e1d8;
+            box-shadow: 0 5px 12px rgba(30, 55, 42, 0.12);
         }
-        .outer-menu-item:hover .inner-menu {
+
+        .outer-menu-item:hover .inner-menu,
+        .outer-menu-item:focus-within .inner-menu {
             display: block;
         }
+
         .inner-menu-item a {
             display: block;
-            padding: 10px 15px;
-            text-decoration: none;
+            padding: 9px 14px;
             color: #333;
-            font-size: 14px;
+            text-decoration: none;
         }
+
         .inner-menu-item a:hover {
-            background-color: #f0f0f0;
+            color: #274c3d;
+            background-color: #edf3ed;
         }
-        .search-bar { padding: 10px; }
-        .input-search {
-            padding: 5px;
+
+        .search-bar {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 15px;
+            text-align: right;
+            background-color: #fffdf8;
+            border-bottom: 1px solid #e1e7df;
+        }
+
+        .search-bar input {
+            padding: 7px;
             border: 1px solid #ccc;
             border-radius: 3px;
         }
-        .input-search-submit {
-            padding: 5px 10px;
-            background-color: #eee;
-            border: 1px solid #ccc;
-            cursor: pointer;
-        }
-        #main-footer {
-            clear: both;
-            text-align: center;
-            padding: 20px;
-            background-color: #333;
+
+        .search-bar input[type="submit"] {
             color: #fff;
-            font-size: 14px;
+            cursor: pointer;
+            background-color: #47705a;
+            border-color: #47705a;
         }
-        main::after {
-            content: "";
-            display: table;
-            clear: both;
+
+        .search-bar input[type="submit"]:hover {
+            background-color: #315640;
         }
+
+        .page-layout {
+            display: flex;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 15px;
+            align-items: flex-start;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+            padding: 24px;
+            background-color: #fffdf8;
+            border: 1px solid #e0e6de;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(40, 60, 45, 0.06);
+        }
+
         .assignment-box {
-            background-color: #f0f7ff;
-            padding: 15px;
-            border: 1px solid #b3d7ff;
-            border-radius: 5px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            padding: 18px;
+            background-color: #f4f7ed;
+            border: 1px solid #d5dfc9;
+            border-left: 5px solid #ba9955;
+            border-radius: 6px;
         }
+
+        .assignment-box h2 {
+            margin-top: 0;
+            color: #315640;
+            border: 0;
+        }
+
         .assignment-box a {
             display: block;
-            margin: 5px 0;
-            color: #0056b3;
-            text-decoration: none;
+            margin: 8px 0;
+            padding: 9px 11px;
+            color: #315640;
             font-weight: bold;
+            text-decoration: none;
+            background-color: #fffdf8;
+            border: 1px solid #e0e6de;
+            border-radius: 4px;
+        }
+
+        .assignment-box a:hover {
+            color: #fff;
+            background-color: #47705a;
+            text-decoration: none;
+        }
+
+        main section a:hover {
+            text-decoration: underline;
+        }
+
+        main section {
+            margin-top: 30px;
+            padding: 4px 14px 14px;
+            background-color: #fff;
+            border: 1px solid #e8ece6;
+            border-radius: 6px;
+            scroll-margin-top: 15px;
+        }
+
+        main section h2 {
+            margin-left: -14px;
+            margin-right: -14px;
+            padding: 10px 14px;
+            color: #315640;
+            background-color: #f3f6f0;
+            border-bottom: 1px solid #dce5da;
+            border-left: 4px solid #ba9955;
+        }
+
+        main section a {
+            display: inline-block;
+            margin: 5px 0;
+            padding: 2px 5px;
+            color: #3c6852;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+
+        main section a:hover {
+            color: #274c3d;
+            background-color: #edf3ed;
+            text-decoration: none;
+        }
+
+        #main-aside {
+            width: 190px;
+            flex-shrink: 0;
+            padding: 16px;
+            background-color: #fffdf8;
+            border: 1px solid #e0e6de;
+            border-top: 4px solid #ba9955;
+            border-radius: 7px;
+            box-shadow: 0 4px 14px rgba(40, 60, 45, 0.06);
+        }
+
+        .aside-list h2 {
+            margin-top: 0;
+            color: #315640;
+            font-size: 20px;
+        }
+
+        .aside-list ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .aside-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e8ece6;
+        }
+
+        .aside-list a {
+            color: #48584c;
+            text-decoration: none;
+        }
+
+        .aside-list a:hover {
+            color: #9a7736;
+            text-decoration: underline;
+        }
+
+        #main-footer {
+            padding: 20px;
+            text-align: center;
+            color: #f6f4ec;
+            background-color: #274c3d;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .page-layout {
+                flex-direction: column;
+            }
+
+            #main-aside {
+                width: auto;
+                align-self: stretch;
+            }
+
+            .outer-menu {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
 <body>
     <h1>나의 홈페이지입니다</h1>
 
-    <main>
-        <div class="assignment-box">
-            <h1>마지막 과제</h1>
-            <a href="개인창작과제.html"> 개인 창작 HTML</a>
-            <a href="교재완성.html.html">교재 완성 HTML </a>
-            <a href="jQuery_개인과제_안내와_학습기록.docx">③ 학습기록.docx</a>
-                  <a href="gyeongbokgung.html">경복궁 마지막 수업</a><br>
-        </div>
-
-        <h2 id="chapter2">Chapter2</h2>
-        <a href="Chapter2/HTMLPageWithError.html">Html page -e</a><br>
-        <a href="Chapter2/HTMLPageWithStyle.html">Html-style</a><br>
-        <a href="Chapter2/HTML_PageWithStyle.html">Html</a><br>
-        <a href="Chapter2/자동완성.html">자동완성</a><br>
-        <a href="Chapter2/주석.html">주석</a><br>
-
-        <h2 id="chapter3">Chapter3</h2>
-        <a href="Chapter3/Kalimba.mp3">Kalimba mp3</a><br>
-        <a href="Chapter3/Kalimba.ogg">Kalimba ogg</a><br>
-        <a href="Chapter3/OIP.webp">OIP webp</a><br>
-        <a href="Chapter3/Penguins.jpg">Penguins jpg</a><br>
-        <a href="Chapter3/Wildlife.mp4">Wildlife mp4</a><br>
-        <a href="Chapter3/Wildlife.webm">Wildlife webm</a><br>
-        <a href="Chapter3/ds.html">time line</a><br>
-        <a href="Chapter3/f.html">table</a><br>
-        <a href="Chapter3/hanbit_logo.jpg">hanbit_logo jpg</a><br>
-        <a href="Chapter3/image.html">image html</a><br>
-        <a href="Chapter3/nested_list.html">nested_list html</a><br>
-        <a href="Chapter3/tanble_basic.html">tanble_basic html</a><br>
-        <a href="Chapter3/text_anchor.html">text_anchor html</a><br>
-        <a href="Chapter3/text_content.html">text_content html</a><br>
-        <a href="Chapter3/text_header.html">text_header html</a><br>
-
-        <h2 id="chapter4">Chapter4</h2>
-        <a href="Chapter4/ne.html">login</a><br>
-        <a href="Chapter4/kk.html">div span</a><br>
-        <a href="Chapter4/sd.html">Text area</a><br>
-        <a href="Chapter4/12space.html">space</a><br>
-        <a href="Chapter4/formLabel.html">formLabel</a><br>
-
-        <h2 id="chapter5">Chapter5</h2>
-        <a href="Chapter5/Css.html">CSS</a><br>
-        <a href="Chapter5/Css_3.html">CSS_3</a><br>
-        <a href="Chapter5/9attribute.html">attribute</a><br>
-        <a href="Chapter5/desc_baisc.html">desc</a><br>
-        <a href="Chapter5/etc_action.html">etc</a><br>
-        <a href="Chapter5/etc_structure.html">structure</a><br>
-        <a href="Chapter5/etc_structure2.html">structuer_2</a><br>
-
-        <h2 id="chapter6">Chapter6</h2>
-        <a href="chapter6/background_image.html">background_image</a><br>
-        <a href="chapter6/background_repeatNone.html">background_repeatNone</a><br>
-        <a href="chapter6/border_basic.html">border_basic</a><br>
-        <a href="chapter6/box_widthHeight.html">box_widthHeight</a><br>
-        <a href="chapter6/float_basic.html">float_basic</a><br>
-        <a href="chapter6/display_none.html">display_none</a><br>
-        <a href="chapter6/font_size.html">font size</a><br>
-        <a href="chapter6/font_styleWeight.html">font styleWeight</a><br>
-        <a href="chapter6/position_absolute.html">position_absolute</a><br>
-        <a href="chapter6/position_fomulaBasic.html">position_fomulaBasic</a><br>
-        <a href="chapter6/shadow_textShadow.html">shadow_textShadow</a><br>
-        <a href="chapter6/display_inlineWithMargin.html">display_inlineWithMargin</a><br>
-
-        <h2 id="chapter7">Chapter7</h2>
-        <a href="chapter7/absolutePosition.html">absolutePosition</a><br>
-        <a href="chapter7/absolutePositionalign.html">absolutePositionalign</a><br>
-        <a href="chapter7/ellipsis.html">ellipsis</a><br>
-        <a href="chapter7/floatWithOverflow1.html">floatWithOverflow1</a><br>
-        <a href="chapter7/flxedBar.html">flxedBar</a><br>
-        <a href="chapter7/marginWidth.html">marginWidth</a><br>
-        <a href="chapter7/note_flex.html">note_flex</a><br>
-        <a href="chapter7/noteclear.html">noteclear</a><br>
-        <a href="chapter7/oneTrueLayout.html">oneTrueLayout</a><br>
-
-        <h2 id="chapter9">Chapter9</h2>
-        <a href="chapter_9/array_basic.html">array_basic</a><br>
-        <a href="chapter_9/array_index.html">array_index</a><br>
-        <a href="chapter_9/condition_date.html">condition_date</a><br>
-        <a href="chapter_9/condition_duplication.html">condition_duplication</a><br>
-        <a href="chapter_9/condition_else.html">condition_else</a><br>
-        <a href="chapter_9/condition_getDate.html">condition_getDate</a><br>
-        <a href="chapter_9/condition_ifelseif.html">condition_ifelseif</a><br>
-        <a href="chapter_9/function_callback.html">function_callback</a><br>
-        <a href="chapter_9/function_name.html">function_name</a><br>
-        <a href="chapter_9/function_noname.html">function_noname</a><br>
-        <a href="chapter_9/function_nonamecallback.html">function_nonamecallback</a><br>
-        <a href="chapter_9/function_priority.html">function_priority</a><br>
-        <a href="chapter_9/function_priorityBetweenNoname.html">function_priorityBetweenNoname</a><br>
-        <a href="chapter_9/function_return.html">function_return</a><br>
-        <a href="chapter_9/loop_for.html">loop_for</a><br>
-        <a href="chapter_9/loop_forSum.html">loop_forSum</a><br>
-        <a href="chapter_9/loop_while.html">loop_while</a><br>
-        <a href="chapter_9/note_arrayLength.html">note_arrayLength</a><br>
-        <a href="chapter_9/note_changeConditionFromOuterSpace.html">note_changeConditionFromOuterSpace</a><br>
-        <a href="chapter_9/note_logic.html">note_logic</a><br>
-        <a href="chapter_9/note_objectWithoutIdentifier.html">note_objectWithoutIdentifier</a><br>
-        <a href="chapter_9/object_create.html">object_create</a><br>
-        <a href="chapter_9/object_this.html">object_this</a><br>
-        <a href="chapter_9/object_withForIn.html">object_withForIn</a><br>
-        <a href="chapter_9/output_alert.html">output_alert</a><br>
-        <a href="chapter_9/outputt_alert.html">outputt_alert</a><br>
-        <a href="chapter_9/variable_use.html">variable_use</a><br>
-
-        <h2 id="chapter10">Chapter10</h2>
-        <a href="Chapter10/1dom_basic.html">1dom_basic</a><br>
-        <a href="Chapter10/2dom_fault.html">2dom_fault</a><br>
-        <a href="Chapter10/3dom_correct.html">3dom_correct</a><br>
-        <a href="Chapter10/4note_scriptFirst.html">4note_scriptFirst</a><br>
-        <a href="Chapter10/5dom_event.html">5dom_event</a><br>
-        <a href="Chapter10/6select_id.html">6select_id</a><br>
-        <a href="Chapter10/7select_query.html">7select_query</a><br>
-        <a href="Chapter10/8select_all.html">8select_all</a><br>
-        <a href="Chapter10/9control_text.html">9control_text</a><br>
-        <a href="Chapter10/10control_style.html">10control_style</a><br>
-        <a href="Chapter10/11control_attribute.html">11control_attribute</a><br>
-        <a href="Chapter10/12control_body.html">12control_body</a><br>
-        <a href="Chapter10/13dom_clock.html">13dom_clock</a><br>
-        <a href="Chapter10/14event_inline.html">14event_inline</a><br>
-        <a href="Chapter10/15event_inlineWithScript.html">15event_inlineWithScript</a><br>
-        <a href="Chapter10/16event_tradition.html">16event_tradition</a><br>
-        <a href="Chapter10/17note_eventOrigin.html">17note_eventOrigin</a><br>
-        <a href="Chapter10/18event_object.html">18event_object</a><br>
-        <a href="Chapter10/19event_default.html">19event_default</a><br>
-
-        <h2 id="chapter11">Chapter11</h2>
-        <a href="1jquery_basic.html">1jquery_basic</a><br>
-        <a href="20jqAnimate_fade.html">20jqAnimate_fade</a><br>
-        <a href="21jqAnimate_animate.html">21jqAnimate_animate</a><br>
-        <a href="22note_animateWithChain.html">22note_animateWithChain</a><br>
-        <a href="23note_animateWithRelative.html">23note_animateWithRelative</a><br>
-        <a href="24jqAnimate_stop.html">24jqAnimate_stop</a><br>
-        <a href="3jqControl_attrGet.html">3jqControl_attrGet</a><br>
-        <a href="4jqControl_attrSetBasic.html">4jqControl_attrSetBasic</a><br>
-        <a href="5jqControl_attrSetObject.html">5jqControl_attrSetObject</a><br>
-        <a href="6jqControl_attrSetFunction.html">6jqControl_attrSetFunction</a><br>
-        <a href="7note_chain.html">7note_chain</a><br>
-        <a href="8jqControl_styleSetBasic.html">8jqControl_styleSetBasic</a><br>
-        <a href="9jqControl_styleSetObject.html">9jqControl_styleSetObject</a><br>
-        <a href="10jqControl_styleSetFunction.html">10jqControl_styleSetFunction</a><br>
-        <a href="11jqControl_textHtmlSet.html">11jqControl_textHtmlSet</a><br>
-        <a href="12jqControl_textHtmlGet.html">12jqControl_textHtmlGet</a><br>
-        <a href="13jqControl_classSet.html">13jqControl_classSet</a><br>
-        <a href="14jqEvent_click.html">14jqEvent_click</a><br>
-        <a href="15jqEvent_hover.html">15jqEvent_hover</a><br>
-        <a href="16jqEvent_on.html">16jqEvent_on</a><br>
-        <a href="17jqEvent_withObject.html">17jqEvent_withObject</a><br>
-        <a href="18jqEvent_preventDefault.html">18jqEvent_preventDefault</a><br>
-        <a href="19note_validate.html">19note_validate</a><br>
-    </main>
-
-    <nav id="main-navigation">
-        <div class="pull-left">
-            <ul class="outer-menu">
-                <li class="outer-menu-item">
-                    <span class="menu-title">HTML5</span>
-                    <ul class="inner-menu">
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                    </ul>
-                </li>
-                <li class="outer-menu-item">
-                    <span class="menu-title">CSS3</span>
-                    <ul class="inner-menu">
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                    </ul>
-                </li>
-                <li class="outer-menu-item">
-                    <span class="menu-title">JavaScript</span>
-                    <ul class="inner-menu">
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                        <li class="inner-menu-item"><a href="#">데이터</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-        <div class="pull-right">
-            <div class="search-bar">
-                <form>
-                    <input type="text" class="input-search">
-                    <input type="submit" class="input-search-submit" value="검색">
-                </form>
-            </div>
-        </div>
+    <nav id="main-navigation" aria-label="주 메뉴">
+        <ul class="outer-menu">
+            <li class="outer-menu-item" tabindex="0">
+                <span class="menu-title">HTML5</span>
+                <ul class="inner-menu">
+                    <li class="inner-menu-item"><a href="#chapter2">Chapter 2</a></li>
+                    <li class="inner-menu-item"><a href="#chapter3">Chapter 3</a></li>
+                </ul>
+            </li>
+            <li class="outer-menu-item" tabindex="0">
+                <span class="menu-title">CSS3</span>
+                <ul class="inner-menu">
+                    <li class="inner-menu-item"><a href="#chapter5">Chapter 5</a></li>
+                    <li class="inner-menu-item"><a href="#chapter6">Chapter 6</a></li>
+                    <li class="inner-menu-item"><a href="#chapter7">Chapter 7</a></li>
+                </ul>
+            </li>
+            <li class="outer-menu-item" tabindex="0">
+                <span class="menu-title">JavaScript</span>
+                <ul class="inner-menu">
+                    <li class="inner-menu-item"><a href="#chapter9">Chapter 9</a></li>
+                    <li class="inner-menu-item"><a href="#chapter10">Chapter 10</a></li>
+                    <li class="inner-menu-item"><a href="#chapter11">Chapter 11</a></li>
+                </ul>
+            </li>
+        </ul>
     </nav>
 
-    <aside id="main-aside">
-        <div class="aside-list">
-            <h3>카테고리</h3>
-            <ul>
-                <li>Chapter2</li>
-                <li>Chapter3</li>
-                <li>Chapter4</li>
-                <li>Chapter5</li>
-                <li>Chapter6</li>
-            </ul>
-        </div>
-    </aside>
+    <div class="search-bar">
+        <form action="" method="get">
+            <label for="site-search">과제 검색</label>
+            <input id="site-search" type="search" placeholder="검색어를 입력하세요">
+            <input type="submit" value="검색">
+        </form>
+    </div>
 
-    <footer id="main-footer">
-        나의 홈페이지입니다
-    </footer>
+    <div class="page-layout">
+        <main>
+            <div class="assignment-box">
+                <h2>마지막 과제</h2>
+                <a href="개인창작과제.html">개인 창작 HTML</a>
+                <a href="교재완성.html">교재 완성 HTML</a>
+                <a href="jQuery_개인과제_안내와_학습기록.docx">③ 학습기록 DOCX</a>
+                <a href="gyeongbokgung.html">경복궁 마지막 수업</a>
+            </div>
+
+            <section id="chapter2">
+                <h2>Chapter 2</h2>
+                <a href="Chapter2/HTMLPageWithError.html">HTML page - error</a><br>
+                <a href="Chapter2/HTMLPageWithStyle.html">HTML - style</a><br>
+                <a href="Chapter2/HTML_PageWithStyle.html">HTML page</a><br>
+                <a href="Chapter2/자동완성.html">자동완성</a><br>
+                <a href="Chapter2/주석.html">주석</a>
+            </section>
+
+            <section id="chapter3">
+                <h2>Chapter 3</h2>
+                <a href="Chapter3/Kalimba.mp3">Kalimba mp3</a><br>
+                <a href="Chapter3/Kalimba.ogg">Kalimba ogg</a><br>
+                <a href="Chapter3/OIP.webp">OIP webp</a><br>
+                <a href="Chapter3/Penguins.jpg">Penguins jpg</a><br>
+                <a href="Chapter3/Wildlife.mp4">Wildlife mp4</a><br>
+                <a href="Chapter3/Wildlife.webm">Wildlife webm</a><br>
+                <a href="Chapter3/ds.html">time line</a><br>
+                <a href="Chapter3/f.html">table</a><br>
+                <a href="Chapter3/hanbit_logo.jpg">hanbit_logo jpg</a><br>
+                <a href="Chapter3/image.html">image html</a><br>
+                <a href="Chapter3/nested_list.html">nested_list</a><br>
+                <a href="Chapter3/tanble_basic.html">tanble_basic</a><br>
+                <a href="Chapter3/text_anchor.html">text_anchor</a><br>
+                <a href="Chapter3/text_content.html">text_content</a><br>
+                <a href="Chapter3/text_header.html">text_header</a>
+            </section>
+
+            <section id="chapter4">
+                <h2>Chapter 4</h2>
+                <a href="Chapter4/ne.html">login</a><br>
+                <a href="Chapter4/kk.html">div span</a><br>
+                <a href="Chapter4/sd.html">Text area</a><br>
+                <a href="Chapter4/12space.html">space</a><br>
+                <a href="Chapter4/formLabel.html">formLabel</a>
+            </section>
+
+            <section id="chapter5">
+                <h2>Chapter 5</h2>
+                <a href="Chapter5/Css.html">CSS</a><br>
+                <a href="Chapter5/Css_3.html">CSS_3</a><br>
+                <a href="Chapter5/9attribute.html">attribute</a><br>
+                <a href="Chapter5/desc_baisc.html">desc</a><br>
+                <a href="Chapter5/etc_action.html">etc</a><br>
+                <a href="Chapter5/etc_structure.html">structure</a><br>
+                <a href="Chapter5/etc_structure2.html">structure_2</a>
+            </section>
+
+            <section id="chapter6">
+                <h2>Chapter 6</h2>
+                <a href="chapter6/background_image.html">background_image</a><br>
+                <a href="chapter6/background_repeatNone.html">background_repeatNone</a><br>
+                <a href="chapter6/border_basic.html">border_basic</a><br>
+                <a href="chapter6/box_widthHeight.html">box_widthHeight</a><br>
+                <a href="chapter6/float_basic.html">float_basic</a><br>
+                <a href="chapter6/display_none.html">display_none</a><br>
+                <a href="chapter6/font_size.html">font size</a><br>
+                <a href="chapter6/font_styleWeight.html">font styleWeight</a><br>
+                <a href="chapter6/position_absolute.html">position_absolute</a><br>
+                <a href="chapter6/position_fomulaBasic.html">position_fomulaBasic</a><br>
+                <a href="chapter6/shadow_textShadow.html">shadow_textShadow</a><br>
+                <a href="chapter6/display_inlineWithMargin.html">display_inlineWithMargin</a>
+            </section>
+
+            <section id="chapter7">
+                <h2>Chapter 7</h2>
+                <a href="chapter7/absolutePosition.html">absolutePosition</a><br>
+                <a href="chapter7/absolutePositionalign.html">absolutePositionalign</a><br>
+                <a href="chapter7/ellipsishtml.html">ellipsis</a><br>
+                <a href="chapter7/floatWithOverflow1.html">floatWithOverflow1</a><br>
+                <a href="chapter7/flxedBar.html">flxedBar</a><br>
+                <a href="chapter7/marginWidth.html">marginWidth</a><br>
+                <a href="chapter7/note_flex.html">note_flex</a><br>
+                <a href="chapter7/noteclear.html">noteclear</a><br>
+                <a href="chapter7/oneTrueLayout.html">oneTrueLayout</a>
+            </section>
+
+            <section id="chapter9">
+                <h2>Chapter 9</h2>
+                <a href="chapter_9/array_basic.html">array_basic</a><br>
+                <a href="chapter_9/array_index.html">array_index</a><br>
+                <a href="chapter_9/condition_date.html">condition_date</a><br>
+                <a href="chapter_9/condition_duplication.html">condition_duplication</a><br>
+                <a href="chapter_9/condition_else.html">condition_else</a><br>
+                <a href="chapter_9/condition_getDate.html">condition_getDate</a><br>
+                <a href="chapter_9/condition_ifelseif.html">condition_ifelseif</a><br>
+                <a href="chapter_9/function_callback.html">function_callback</a><br>
+                <a href="chapter_9/function_name.html">function_name</a><br>
+                <a href="chapter_9/function_noname.html">function_noname</a><br>
+                <a href="chapter_9/function_nonamecallback.html">function_nonamecallback</a><br>
+                <a href="chapter_9/function_priority.html">function_priority</a><br>
+                <a href="chapter_9/function_priorityBetweenNoname.html">function_priorityBetweenNoname</a><br>
+                <a href="chapter_9/function_return.html">function_return</a><br>
+                <a href="chapter_9/loop_for.html">loop_for</a><br>
+                <a href="chapter_9/loop_forSum.html">loop_forSum</a><br>
+                <a href="chapter_9/loop_while.html">loop_while</a><br>
+                <a href="chapter_9/note_arrayLength.html">note_arrayLength</a><br>
+                <a href="chapter_9/note_changeConditionFromOuterSpace.html">note_changeConditionFromOuterSpace</a><br>
+                <a href="chapter_9/note_logic.html">note_logic</a><br>
+                <a href="chapter_9/note_objectWithoutIdentifier.html">note_objectWithoutIdentifier</a><br>
+                <a href="chapter_9/object_create.html">object_create</a><br>
+                <a href="chapter_9/object_this.html">object_this</a><br>
+                <a href="chapter_9/object_withForIn.html">object_withForIn</a><br>
+                <a href="chapter_9/output_alert.html">output_alert</a><br>
+                <a href="chapter_9/outputt_alert.html">outputt_alert</a><br>
+                <a href="chapter_9/variable_use.html">variable_use</a>
+            </section>
+
+            <section id="chapter10">
+                <h2>Chapter 10</h2>
+                <a href="Chapter10/1dom_basic.html">1dom_basic</a><br>
+                <a href="Chapter10/2dom_fault.html">2dom_fault</a><br>
+                <a href="Chapter10/3dom_correct.html">3dom_correct</a><br>
+                <a href="Chapter10/4note_scriptFirst.html">4note_scriptFirst</a><br>
+                <a href="Chapter10/5dom_event.html">5dom_event</a><br>
+                <a href="Chapter10/6select_id.html">6select_id</a><br>
+                <a href="Chapter10/7select_query.html">7select_query</a><br>
+                <a href="Chapter10/8select_all.html">8select_all</a><br>
+                <a href="Chapter10/9control_text.html">9control_text</a><br>
+                <a href="Chapter10/10control_style.html">10control_style</a><br>
+                <a href="Chapter10/11control_attribute.html">11control_attribute</a><br>
+                <a href="Chapter10/12control_body.html">12control_body</a><br>
+                <a href="Chapter10/13dom_clock.html">13dom_clock</a><br>
+                <a href="Chapter10/14event_inline.html">14event_inline</a><br>
+                <a href="Chapter10/15event_inlineWithScript.html">15event_inlineWithScript</a><br>
+                <a href="Chapter10/16event_tradition.html">16event_tradition</a><br>
+                <a href="Chapter10/17note_eventOrigin.html">17note_eventOrigin</a><br>
+                <a href="Chapter10/18event_object.html">18event_object</a><br>
+                <a href="Chapter10/19event_default.html">19event_default</a>
+            </section>
+
+            <section id="chapter11">
+                <h2>Chapter 11</h2>
+                <a href="1jquery_basic.html">1jquery_basic</a><br>
+                <a href="20jqAnimate_fade.html">20jqAnimate_fade</a><br>
+                <a href="21jqAnimate_animate.html">21jqAnimate_animate</a><br>
+                <a href="22note_animateWithChain.html">22note_animateWithChain</a><br>
+                <a href="23note_animateWithRelative.html">23note_animateWithRelative</a><br>
+                <a href="24jqAnimate_stop.html">24jqAnimate_stop</a><br>
+                <a href="3jqControl_attrGet.html">3jqControl_attrGet</a><br>
+                <a href="4jqControl_attrSetBasic.html">4jqControl_attrSetBasic</a><br>
+                <a href="5jqControl_attrSetObject.html">5jqControl_attrSetObject</a><br>
+                <a href="6jqControl_attrSetFunction.html">6jqControl_attrSetFunction</a><br>
+                <a href="7note_chain.html">7note_chain</a><br>
+                <a href="8jqControl_styleSetBasic.html">8jqControl_styleSetBasic</a><br>
+                <a href="9jqControl_styleSetObject.html">9jqControl_styleSetObject</a><br>
+                <a href="10jqControl_styleSetFunction.html">10jqControl_styleSetFunction</a><br>
+                <a href="11jqControl_textHtmlSet.html">11jqControl_textHtmlSet</a><br>
+                <a href="12jqControl_textHtmlGet.html">12jqControl_textHtmlGet</a><br>
+                <a href="13jqControl_classSet.html">13jqControl_classSet</a><br>
+                <a href="14jqEvent_click.html">14jqEvent_click</a><br>
+                <a href="15jqEvent_hover.html">15jqEvent_hover</a><br>
+                <a href="16jqEvent_on.html">16jqEvent_on</a><br>
+                <a href="17jqEvent_withObject.html">17jqEvent_withObject</a><br>
+                <a href="18jqEvent_preventDefault.html">18jqEvent_preventDefault</a><br>
+                <a href="19note_validate.html">19note_validate</a>
+            </section>
+        </main>
+
+        <aside id="main-aside">
+            <div class="aside-list">
+                <h2>카테고리</h2>
+                <ul>
+                    <li><a href="#chapter2">Chapter 2</a></li>
+                    <li><a href="#chapter3">Chapter 3</a></li>
+                    <li><a href="#chapter4">Chapter 4</a></li>
+                    <li><a href="#chapter5">Chapter 5</a></li>
+                    <li><a href="#chapter6">Chapter 6</a></li>
+                    <li><a href="#chapter7">Chapter 7</a></li>
+                    <li><a href="#chapter9">Chapter 9</a></li>
+                    <li><a href="#chapter10">Chapter 10</a></li>
+                    <li><a href="#chapter11">Chapter 11</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer id="main-footer">나의 홈페이지입니다</footer>
 </body>
 </html>
